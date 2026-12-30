@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html><body style="font-family:sans-serif;padding:20px">
+<h2>Davis Rescue Center - MoMo Test</h2>
+<input id="phone" value="46733123450" style="width:100%;padding:12px">
+<input id="amount" value="5" style="width:100%;padding:12px;margin-top:10px">
+<button onclick="pay('collect')" style="width:100%;padding:15px;margin-top:10px">Collect Money</button>
+<button onclick="pay('send')" style="width:100%;padding:15px;margin-top:10px">Send Money</button>
+<pre id="out"></pre>
+<script>
+async function pay(action){
+  out.textContent="Sending...";
+  const r=await fetch("/api/momo",{method:"POST",headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({action,phone:phone.value,amount:amount.value})});
+  out.textContent=r.status+" "+await r.text();
+}
+</script></body></html>
